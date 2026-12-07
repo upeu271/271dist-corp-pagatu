@@ -1,0 +1,65 @@
+site_name: "Pagatu"
+site_url: "https://upeu271.github.io/271dist-corp-pagatu/"
+repo_url: "https://github.com/upeu271/271dist-corp-pagatu"
+repo_name: "upeu271/271dist-corp-pagatu"
+docs_dir: docs
+
+nav:
+  - Inicio: index.md
+  - Guía de Proyecto Sello:
+      - Guía del proyecto: proyecto-sello/index.md
+      - Brief técnico: proyecto-sello/brief.md
+      - Producto U1: proyecto-sello/u1-producto.md
+      - Producto U2: proyecto-sello/u2-producto.md
+      - Producto U3 / Producto Final: proyecto-sello/u3-producto.md
+      - Matriz de competencias: proyecto-sello/matriz-competencias.md
+  - Silabos:
+      - Silabo 2026-2: silabo_dist_2026_2.md
+      # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
+      # - Silabo 2027-1: silabo_dist_2027_1.md
+  - I. Sistema distribuido base orientado a producción:
+      - S1 - Construcción de un servicio base para un sistema distribuido: sesiones/S01_Construccion_Servicio_Base.md
+      - S2 - Gestión centralizada de configuración y ambientes: sesiones/S02_Configuracion_Centralizada_Ambientes.md
+      - S3 - Registro, descubrimiento y ejecución concurrente de servicios: sesiones/S03_Registro_Descubrimiento_Concurrencia.md
+      - S4 - Punto único de acceso y distribución de tráfico: sesiones/S04_Punto_Unico_Acceso_Balanceo.md
+      - S5 - Evaluación de la Unidad I: sesiones/S05_Evaluacion_Unidad_1.md
+  - II. Sistema distribuido robusto:
+      - S6 - Comunicación síncrona resiliente entre servicios: sesiones/S06_Comunicacion_Sincrona_Resiliente.md
+      - S7 - Seguridad distribuida y control de acceso: sesiones/S07_Seguridad_Distribuida.md
+      - S8 - Mensajería asíncrona entre servicios: sesiones/S08_Mensajeria_Asincrona.md
+      - S9 - Consistencia distribuida en procesos de negocio: sesiones/S09_Consistencia_Distribuida.md
+      - S10 - Observabilidad y diagnóstico de sistemas distribuidos: sesiones/S10_Observabilidad_Diagnostico.md
+      - S11 - Integración con cliente frontend: sesiones/S11_Integracion_Cliente_Frontend.md
+      - S12 - Evaluación de la Unidad II: sesiones/S12_Evaluacion_Unidad_2.md
+  - III. Validación y consolidación del producto del curso:
+      - S13 - Validación end-to-end del producto del curso: sesiones/S13_Validacion_End_to_End.md
+      - S14 - Revisión técnica y estabilización del producto: sesiones/S14_Revision_Estabilizacion.md
+      - S15 - Evaluación de la Unidad III: sesiones/S15_Evaluacion_Unidad_3.md
+      - S16 - Continuación de la evaluación de la Unidad III: sesiones/S16_Continuacion_Evaluacion.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.magiclink
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+plugins:
+  - search

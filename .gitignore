@@ -1,0 +1,13 @@
+site/
+target/
+node_modules/
+.env
+*.log
+~$*
+# Exámenes: no se versionan; libera de forma explícita solo la variante de práctica.
+# Ojo: `mkdocs gh-deploy` desde tu equipo publica lo que haya en docs/, aunque git lo ignore.
+docs/examenes/*
+
+# Sílabo 2027-1: en revisión. Quitar esta línea para subirlo.
+docs/**/silabo_*_2027_1.md
+docs/silabo_*_2027_1.md
