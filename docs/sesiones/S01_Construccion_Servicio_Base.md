@@ -43,17 +43,13 @@ Al concluir la clase, estarás en condiciones de:
 
 Una tienda en línea (caso hipotético) tiene catálogo, pedidos y pagos en una sola aplicación y una sola base de datos. Una corrección en la descripción de los productos obliga a desplegar todo el sistema. La última vez, un error en esa entrega dejó sin cobrar a la tienda durante dos horas. En campaña, solo las consultas del catálogo se saturan, pero para atenderlas hay que duplicar la aplicación entera.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. En un proyecto que hayas construido, ¿qué ocurría si fallaba la base de datos?
-2. ¿Qué diferencia hay entre una página web y una API?
+En un proyecto que hayas construido, ¿qué pasaba con todo el sistema cuando fallaba una sola parte?
 
 **Comprensión**
 
-1. ¿Qué parte de la tienda separarías primero y por qué?
-2. ¿Qué problemas nuevos aparecen cuando el sistema se divide en servicios?
+¿Qué parte de la tienda separarías primero para que un error en el catálogo no la deje sin cobrar, y por qué?
 
 ### 1.7 Ubicación en el curso
 
@@ -177,7 +173,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** obtener un servicio que sirva de patrón para todos los demás del sistema.
 
-**Orientaciones metodológicas:** se construye por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso de construcción indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa `curl` o Swagger.
+**Orientaciones metodológicas:** se construye por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa `curl` o Swagger.
 
 **Actividades para realizar:**
 
@@ -238,7 +234,8 @@ Antes de generar código, define el **nombre de tu proyecto**: corto, en minúsc
 | Package | `pe.edu.upeu.<proyecto>.<servicio>` | `pe.edu.upeu.pagatu.catalogo` |
 | Artifact Id | `<proyecto>-<servicio>-ms` | `pagatu-catalogo-ms` |
 | Base de datos | `<proyecto>_<servicio>_db` | `pagatu_catalogo_db` |
-| Contenedor | `<proyecto>-postgres-<servicio>-dev` | `pagatu-postgres-catalogo-dev` |
+| Contenedor (desarrollo) | `<proyecto>-postgres-<servicio>-dev` | `pagatu-postgres-catalogo-dev` |
+| Contenedor (producción) | `<proyecto>-postgres-<servicio>-prod` | `pagatu-postgres-catalogo-prod` |
 
 El nombre del proyecto va en el package para que tus clases no se confundan con las de otro sistema que tenga un servicio con el mismo nombre. Cambiarlo después obliga a mover carpetas y editar todos los archivos.
 
@@ -653,8 +650,6 @@ docker exec -it pagatu-postgres-catalogo-dev psql -U pagatu -d pagatu_catalogo_d
 
 ### 3.6 Listar categorías
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** ver desde la API las categorías que ya están en la base. Es el recorrido mínimo por todas las capas.
 
 Antes de escribir: ¿qué capa recibe la petición y cuál consulta la base?
@@ -802,8 +797,6 @@ Invoke-RestMethod -Uri "http://localhost:8080/api/v1/categorias"
 
 ### 3.7 Obtener una categoría
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** pedir una sola categoría y responder bien cuando no existe.
 
 **`service/CategoriaService.java`** (agrega)
@@ -849,8 +842,6 @@ curl.exe -i http://localhost:8080/api/v1/categorias/999
 **Producto del paso:** `200` con la categoría 1 y `404` con el mensaje "Categoria no encontrada: 999".
 
 ### 3.8 Crear una categoría
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** registrar datos sin aceptar peticiones incompletas. La entrada tiene su propio DTO y se valida antes de llegar a la base.
 
@@ -947,8 +938,6 @@ Desde Swagger, envía una categoría sin `nombre`.
 
 ### 3.9 Actualizar y eliminar una categoría
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** completar el ciclo de vida del recurso.
 
 **`service/CategoriaService.java`** (agrega)
@@ -997,7 +986,7 @@ curl.exe -i -X DELETE http://localhost:8080/api/v1/categorias/1
 
 ### 3.10 Listar productos con su categoría
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par. Aquí está lo nuevo: la relación.
+Aquí está lo nuevo: la relación.
 
 **Necesidad:** quien consume el listado necesita el nombre de la categoría, no solo su número. `Producto` tiene muchos a uno con `Categoria` (`@ManyToOne`), la respuesta incluye la categoría completa y `JOIN FETCH` la trae en una sola consulta; sin él habría una consulta adicional por cada categoría (problema N+1).
 
@@ -1163,8 +1152,6 @@ Revisa en la terminal el SQL: debe haber **una sola** consulta con `join`.
 **Producto del paso:** los productos sembrados, cada uno con su objeto `categoria`.
 
 ### 3.11 Completar el CRUD de productos
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña. El docente explica en vivo solo cómo se asigna la categoría.
 
 **Necesidad:** registrar y mantener productos. La petición trae `categoriaId`; el mapper ignora la categoría y el **servicio** la busca y la asigna. Si no existe, responde `404`.
 
@@ -1332,8 +1319,6 @@ Desde Swagger, prueba un precio negativo (`400`) y `categoriaId` 9999 (`404`).
 
 ### 3.12 Comprobar salud, trazabilidad y dos instancias
 
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
-
 ```powershell
 curl.exe -i -H "X-Trace-ID: clase-s01" http://localhost:8080/actuator/health
 ```
@@ -1453,7 +1438,7 @@ name: pagatu-catalogo-prod
 services:
   postgres-catalogo:
     image: postgres:16-alpine
-    container_name: pagatu-postgres-catalogo
+    container_name: pagatu-postgres-catalogo-prod
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME}
@@ -1480,7 +1465,7 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
-      DB_HOST: pagatu-postgres-catalogo
+      DB_HOST: pagatu-postgres-catalogo-prod
       DB_PORT: 5432
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
