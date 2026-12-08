@@ -1397,17 +1397,18 @@
 
 <h1 id="s15-evaluacion-de-la-unidad-iii">S15 - Evaluación de la Unidad III<a class="headerlink" href="#s15-evaluacion-de-la-unidad-iii" title="Permanent link">&para;</a></h1>
 <h2 id="1-proposito-de-la-evaluacion">1. Propósito de la evaluación<a class="headerlink" href="#1-proposito-de-la-evaluacion" title="Permanent link">&para;</a></h2>
-<p>Esta sesión no enseña contenido nuevo: cierra la Unidad III de <strong>Desarrollo de Aplicaciones Distribuidas</strong>. El sílabo (sesión 15) define dos actividades:</p>
+<p>Esta sesión no enseña contenido nuevo: cierra la Unidad III de <strong>Desarrollo de Aplicaciones Distribuidas</strong> y, con ella, el producto del curso. El sílabo (sesión 15) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S13-S14).</li>
-<li>Presentar y sustentar Sistema distribuido de microservicios end-to-end, validado, documentado, estabilizado y defendido técnicamente..</li>
+<li>Presentar y sustentar el Sistema distribuido de microservicios end-to-end, validado, documentado y estabilizado.</li>
 </ol>
+<p>No repite lo evaluado en S5 ni en S12: evalúa el sistema completo de las dos unidades anteriores, validado y estabilizado. <a href="../S16_Continuacion_Evaluacion/">S16</a> es la continuación de esta misma evaluación para lo que quede pendiente.</p>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad III es:</p>
 <blockquote>
-<p>{{DESCRIPCION_DEL_PRODUCTO_U3}}</p>
+<p>Consolida el producto final del curso, valida flujos completos, estabiliza la arquitectura y sustenta técnicamente las decisiones implementadas.</p>
 </blockquote>
-<p>El producto completo vive en <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>.</p>
+<p>El producto completo vive en <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>. El producto de la Unidad III <strong>es</strong> el producto final del curso, no una entrega adicional.</p>
 <h3 id="lo-que-acumulaste-sesion-por-sesion">Lo que acumulaste sesión por sesión<a class="headerlink" href="#lo-que-acumulaste-sesion-por-sesion" title="Permanent link">&para;</a></h3>
 <p><strong>Tabla 1. De la sesión al producto evaluado</strong></p>
 <table>
@@ -1420,9 +1421,29 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S1-S5</td>
+<td>Sistema base: servicios, configuración, registro, Gateway e instancias.</td>
+<td>Producto U1</td>
+</tr>
+<tr>
+<td>S6-S12</td>
+<td>Sistema robusto: resiliencia, seguridad, eventos, consistencia, observabilidad y cliente web.</td>
+<td>Producto U2</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Matriz de casos automatizada, hallazgos corregidos y bitácora.</td>
+<td>Componentes: pruebas end-to-end y evidencias</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>README verificado, manual de ejecución, guion de demostración y decisiones de arquitectura.</td>
+<td>Componentes: documentación y defensa</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>Producto final presentado y sustentado.</td>
+<td>Producto completo y esta guía</td>
 </tr>
 </tbody>
 </table>
@@ -1439,17 +1460,26 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S13</td>
+<td>Validación end-to-end del producto</td>
+<td>Diferencia con las pruebas por pieza, diseño de la matriz de casos, autorización de ruta frente a objeto, defensa en profundidad, bitácora y no regresión.</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Revisión técnica y estabilización</td>
+<td>Prueba sobre un clon limpio, afirmaciones que envejecen, manual de ejecución con problemas conocidos, guion con plan alternativo y decisiones de arquitectura con su costo.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (cada una sale de algo que hiciste en la práctica guiada; el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S13, el caso E2E-08 falló aunque E2E-07 pasaba. ¿Qué diferencia había entre los dos caminos y qué cambiaste para que ambos pasen?</li>
+<li>En S13 volviste a ejecutar los diez casos después de corregir uno. ¿Qué habrías arriesgado ejecutando solo el que fallaba?</li>
+<li>En S13, ¿por qué <code>Wait-Estado</code> espera hasta 10 segundos antes de dar un resultado en E2E-04 y E2E-05?</li>
+<li>En S14 seguiste el README en un clon limpio sin corregir nada sobre la marcha. ¿Qué encontraste que en tu carpeta de trabajo nunca habrías visto?</li>
+<li>En S14, ¿qué problema conocido de tu manual salió de una falla real, y cómo la reconoce quien la vive?</li>
+<li>En S14 preparaste planes alternativos para la demostración. ¿Cuál usarías si Kafka no arranca en el momento de la defensa?</li>
+<li>Defiende una decisión de tu tabla de arquitectura: ¿qué ganaste con ella y qué te cuesta?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -1465,12 +1495,12 @@
 <tr>
 <td>Presentación técnica</td>
 <td style="text-align: right;">8 min</td>
-<td>Explicar el producto, las decisiones y su evolución.</td>
+<td>Explicar el producto, sus decisiones con su costo y su evolución desde S1.</td>
 </tr>
 <tr>
 <td>Demo técnica</td>
 <td style="text-align: right;">5 min</td>
-<td>Ejecutar en vivo, con un caso de éxito y uno de error.</td>
+<td>Seguir el guion de S14 en vivo, con éxito, error, compensación y fallo controlado.</td>
 </tr>
 <tr>
 <td>Preguntas individuales</td>
@@ -1495,9 +1525,19 @@
 <td>Coherente con el sílabo y con lo ejecutable.</td>
 </tr>
 <tr>
-<td>Repositorio y documentación</td>
-<td>Topics académicos y documentación publicada</td>
-<td>Reproducible por otra persona.</td>
+<td>Pruebas end-to-end</td>
+<td>Script de la matriz y bitácora de hallazgos</td>
+<td>La matriz pasa en vivo.</td>
+</tr>
+<tr>
+<td>Documentación</td>
+<td>README, manual de ejecución y decisiones de arquitectura</td>
+<td>Otra persona reproduce el sistema sin ayuda.</td>
+</tr>
+<tr>
+<td>Repositorio y documentación publicada</td>
+<td>Topics académicos, etiquetas por sesión y sitio publicado</td>
+<td>Verificado sobre el remoto.</td>
 </tr>
 <tr>
 <td>Sustentación individual</td>
@@ -1508,11 +1548,15 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>El sistema completo arranca desde el repositorio siguiendo solo su manual de ejecución.</li>
+<li>La matriz de casos se ejecuta en vivo y pasa.</li>
+<li>El flujo principal se demuestra desde el cliente web con un caso de éxito y uno de error.</li>
+<li>Cada integrante identifica en la documentación los servicios de los que es responsable, con su responsabilidad única y lo que no hacen.</li>
+<li>Lo común al equipo (arquitectura, validación, estabilización y demo) se presenta una sola vez; cada integrante responde individualmente sobre ello.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
-<p>La rúbrica (criterios cita literal del sílabo) vive en <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>; no se duplica aquí.</p>
+<p>La rúbrica (criterios cita literal del sílabo, con la defensa grupal y el aporte individual incluidos, más los subaspectos de la sustentación) vive en <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>; no se duplica aquí.</p>
 
 
 

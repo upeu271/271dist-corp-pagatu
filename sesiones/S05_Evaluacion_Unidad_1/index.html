@@ -1400,15 +1400,16 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad I de <strong>Desarrollo de Aplicaciones Distribuidas</strong>. El sílabo (sesión 5) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad I (sesiones S1-S4).</li>
-<li>Presentar y sustentar Sistema distribuido base funcional, configurable y preparado para múltiples instancias..</li>
+<li>Presentar y sustentar el Sistema distribuido base funcional, configurable y preparado para múltiples instancias.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad I es:</p>
 <blockquote>
-<p>{{DESCRIPCION_DEL_PRODUCTO_U1}}</p>
+<p>Implementa la base técnica del sistema distribuido: un servicio REST funcional, configuración centralizada, descubrimiento dinámico, acceso por Gateway y ejecución concurrente de instancias.</p>
 </blockquote>
-<p>El producto completo vive en <a href="../../proyecto-sello/u1-producto/"><code>u1-producto.md</code></a>.</p>
+<p>El producto completo vive en <a href="../../proyecto-sello/u1-producto/"><code>u1-producto.md</code></a>. Su estructura es exigible a todos; el contenido de <code>pagatu</code> es el ejemplo y cada equipo lo reemplaza por el de su dominio, declarado en su <a href="../../proyecto-sello/brief/">Brief técnico</a> de S2.</p>
 <h3 id="lo-que-acumulaste-sesion-por-sesion">Lo que acumulaste sesión por sesión<a class="headerlink" href="#lo-que-acumulaste-sesion-por-sesion" title="Permanent link">&para;</a></h3>
+<p>El producto no se construye en S5: se ensambla con lo que cada sesión anterior te pidió sobre tu proyecto.</p>
 <p><strong>Tabla 1. De la sesión al producto evaluado</strong></p>
 <table>
 <thead>
@@ -1420,12 +1421,33 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S1</td>
+<td>Servicio propio con responsabilidad única, CRUD, migraciones, errores uniformes, traza y dos instancias.</td>
+<td>Componentes: servicio REST persistente</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Configuración <code>dev</code> y <code>prod</code> del servicio propio en <code>config-repo</code>, servida por el servidor de configuración. Brief técnico del equipo.</td>
+<td>Componentes: configuración externa por ambiente</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Servicio propio registrado con dos instancias, consultadas por nombre y retiradas al detenerlas.</td>
+<td>Componentes: registro y descubrimiento</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Rutas del servicio propio en el Gateway y reparto de su tráfico demostrado con trazas.</td>
+<td>Componentes: Gateway y balanceo</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Sistema base completo, presentado y sustentado.</td>
+<td>Producto completo y esta guía</td>
 </tr>
 </tbody>
 </table>
+<p>Lo que sustentas es <strong>tu propio sistema</strong>, sobre tu dominio. <code>u1-producto.md</code> muestra cómo se ve terminado con el ejemplo del docente.</p>
 <h2 id="3-evaluacion-teorico-practica-s1-s4">3. Evaluación teórico-práctica (S1-S4)<a class="headerlink" href="#3-evaluacion-teorico-practica-s1-s4" title="Permanent link">&para;</a></h2>
 <p>El docente puede tomarla escrita, oral o mixta.</p>
 <p><strong>Tabla 2. Temario</strong></p>
@@ -1439,17 +1461,37 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S1</td>
+<td>Construcción de un servicio base</td>
+<td>Responsabilidad única, capas, contrato REST con <code>400</code>, <code>404</code> y <code>409</code>, migraciones con Flyway, traza con <code>X-Trace-ID</code> y dos instancias sin estado propio.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Configuración centralizada y ambientes</td>
+<td>Servidor y repositorio de configuración, convención <code>{aplicación}-{perfil}.yml</code>, diferencias entre <code>dev</code> y <code>prod</code>, cambio de un valor sin recompilar.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Registro, descubrimiento y ejecución concurrente</td>
+<td>Autorregistro, latidos, <code>instance-id</code> por ambiente, autopreservación, consulta por nombre lógico y retiro de instancias.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Punto único de acceso y distribución de tráfico</td>
+<td>Rutas con <code>Path</code> y <code>lb://</code>, descubrimiento en el servidor, <em>round-robin</em>, reparto demostrado con trazas y continuidad con una instancia detenida.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (cada una sale de algo que hiciste en la práctica guiada; el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S1 eliminaste la categoría 1 y la API respondió <code>409</code>. ¿Qué regla de la base de datos lo provocó y qué parte de tu código convirtió ese error en un <code>409</code>?</li>
+<li>En S1 viste una sola consulta con <code>join</code> al listar productos. ¿Qué habría pasado sin <code>JOIN FETCH</code> y cómo lo notarías en la terminal?</li>
+<li>En S2 consultaste <code>/catalogo/dev</code> y la respuesta llegó vacía. ¿Por qué, y qué le pasaría a un servicio que arranca con ese nombre?</li>
+<li>En S2 cambiaste el nivel de registro en <code>config-repo</code> y la instancia lo tomó al reiniciarse. ¿Por qué no tuviste que recompilar?</li>
+<li>En S3 la segunda instancia no arrancó sin <code>--server.port=8081</code>. ¿De dónde tomaba el puerto y por qué en producción todas las réplicas pueden usar <code>8080</code>?</li>
+<li>En S3 apagaste la autopreservación solo en <code>dev</code>. ¿Qué habrías visto en el panel al detener una instancia si la dejabas encendida?</li>
+<li>En S4 enviaste cuatro peticiones con trazas <code>lb-1</code> a <code>lb-4</code>. ¿Cómo supiste qué instancia atendió cada una y por qué la respuesta HTTP no te lo decía?</li>
+<li>En S4 detuviste la instancia 8081 y las peticiones siguieron respondiendo. ¿Qué componente dejó de enviarle tráfico y en qué momento?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -1465,12 +1507,12 @@
 <tr>
 <td>Presentación técnica</td>
 <td style="text-align: right;">8 min</td>
-<td>Explicar el producto, las decisiones y su evolución.</td>
+<td>Explicar el sistema, las decisiones y su evolución desde S1.</td>
 </tr>
 <tr>
 <td>Demo técnica</td>
 <td style="text-align: right;">5 min</td>
-<td>Ejecutar en vivo, con un caso de éxito y uno de error.</td>
+<td>Ejecutar en vivo, con un caso de éxito, uno de error y una instancia detenida.</td>
 </tr>
 <tr>
 <td>Preguntas individuales</td>
@@ -1495,6 +1537,16 @@
 <td>Coherente con el sílabo y con lo ejecutable.</td>
 </tr>
 <tr>
+<td>Configuración por ambiente</td>
+<td>Archivos <code>-dev.yml</code> y <code>-prod.yml</code> de cada servicio, sin credenciales reales versionadas</td>
+<td>Diferencias verificables entre ambientes.</td>
+</tr>
+<tr>
+<td>Registro y balanceo</td>
+<td>Panel con instancias <code>UP</code> y trazas de peticiones repartidas por el Gateway</td>
+<td>Verificable en vivo, no solo documentado.</td>
+</tr>
+<tr>
 <td>Repositorio y documentación</td>
 <td>Topics académicos y documentación publicada</td>
 <td>Reproducible por otra persona.</td>
@@ -1506,13 +1558,28 @@
 </tr>
 </tbody>
 </table>
+<p>Secuencia sugerida de la demo:</p>
+<ol>
+<li>Levantar el sistema en orden: servidor de configuración, registro, servicios y Gateway.</li>
+<li>Ejecutar por el Gateway una operación con éxito y una con error (<code>400</code> o <code>404</code>) del recurso principal.</li>
+<li>Mostrar el mismo servicio con valores distintos en <code>dev</code> y <code>prod</code>.</li>
+<li>Mostrar el panel del registro con dos instancias del servicio propio.</li>
+<li>Enviar peticiones con trazas propias y mostrar en qué instancia cayó cada una.</li>
+<li>Detener una instancia y mostrar que el Gateway sigue respondiendo.</li>
+<li>Explicar una decisión propia distinta del ejemplo <code>pagatu</code>.</li>
+</ol>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>El sistema arranca en desarrollo con servidor de configuración, registro, Gateway y al menos dos servicios propios del dominio.</li>
+<li>Cada servicio declara en su <code>README.md</code> una sola responsabilidad y lo que no hace, y usa el nombre del proyecto en el package.</li>
+<li>Al menos un servicio corre con dos instancias registradas y balanceadas por el Gateway.</li>
+<li>El recurso principal responde por el Gateway con un caso de éxito y uno de error.</li>
+<li>La configuración de cada servicio vive en <code>config-repo</code>, con diferencias reales entre <code>dev</code> y <code>prod</code>.</li>
+<li>El repositorio tiene los topics académicos y la documentación de la Unidad I publicada.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
-<p>La rúbrica (criterios cita literal del sílabo) vive en <a href="../../proyecto-sello/u1-producto/"><code>u1-producto.md</code></a>; no se duplica aquí.</p>
+<p>La rúbrica (criterios cita literal del sílabo, más la sustentación y sus subaspectos) vive en <a href="../../proyecto-sello/u1-producto/"><code>u1-producto.md</code></a>; no se duplica aquí.</p>
 
 
 

@@ -2254,17 +2254,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-la-tienda-que-no-puede-desplegar-un-viernes">1.6.1 Caso: la tienda que no puede desplegar un viernes<a class="headerlink" href="#161-caso-la-tienda-que-no-puede-desplegar-un-viernes" title="Permanent link">&para;</a></h4>
 <p>Una tienda en línea (caso hipotético) tiene catálogo, pedidos y pagos en una sola aplicación y una sola base de datos. Una corrección en la descripción de los productos obliga a desplegar todo el sistema. La última vez, un error en esa entrega dejó sin cobrar a la tienda durante dos horas. En campaña, solo las consultas del catálogo se saturan, pero para atenderlas hay que duplicar la aplicación entera.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>En un proyecto que hayas construido, ¿qué ocurría si fallaba la base de datos?</li>
-<li>¿Qué diferencia hay entre una página web y una API?</li>
-</ol>
+<p>En un proyecto que hayas construido, ¿qué pasaba con todo el sistema cuando fallaba una sola parte?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Qué parte de la tienda separarías primero y por qué?</li>
-<li>¿Qué problemas nuevos aparecen cuando el sistema se divide en servicios?</li>
-</ol>
+<p>¿Qué parte de la tienda separarías primero para que un error en el catálogo no la deje sin cobrar, y por qué?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U1 - Sistema distribuido base orientado a producción.</li>
@@ -2411,7 +2404,7 @@
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> construcción guiada de <code>pagatu-catalogo-ms</code> (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> obtener un servicio que sirva de patrón para todos los demás del sistema.</p>
-<p><strong>Orientaciones metodológicas:</strong> se construye por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso de construcción indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa <code>curl</code> o Swagger.</p>
+<p><strong>Orientaciones metodológicas:</strong> se construye por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa <code>curl</code> o Swagger.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Verificar el punto de partida.</li>
@@ -2480,9 +2473,14 @@
 <td><code>pagatu_catalogo_db</code></td>
 </tr>
 <tr>
-<td>Contenedor</td>
+<td>Contenedor (desarrollo)</td>
 <td><code>&lt;proyecto&gt;-postgres-&lt;servicio&gt;-dev</code></td>
 <td><code>pagatu-postgres-catalogo-dev</code></td>
+</tr>
+<tr>
+<td>Contenedor (producción)</td>
+<td><code>&lt;proyecto&gt;-postgres-&lt;servicio&gt;-prod</code></td>
+<td><code>pagatu-postgres-catalogo-prod</code></td>
 </tr>
 </tbody>
 </table>
@@ -2867,7 +2865,6 @@ No registra pedidos, clientes ni pagos.
 <p><strong>Producto del paso:</strong> existen <code>categorias</code>, <code>productos</code> y <code>flyway_schema_history</code>, con tres categorías y tres productos.</p>
 <p><strong>Error frecuente:</strong> <code>Migration checksum mismatch</code>. Editaste una migración después de aplicarla. En laboratorio, repite el reinicio con <code>down -v</code>; con datos que importan, crea un archivo nuevo con la siguiente versión.</p>
 <h3 id="36-listar-categorias">3.6 Listar categorías<a class="headerlink" href="#36-listar-categorias" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> ver desde la API las categorías que ya están en la base. Es el recorrido mínimo por todas las capas.</p>
 <p>Antes de escribir: ¿qué capa recibe la petición y cuál consulta la base?</p>
 <p><strong><code>entity/Categoria.java</code></strong> (nuevo)</p>
@@ -2988,7 +2985,6 @@ No registra pedidos, clientes ni pagos.
 <p><strong>Error frecuente:</strong> <code>No qualifying bean of type '...CategoriaMapper'</code>. Falta <code>mapstruct-processor</code> en el <code>pom.xml</code>. Si ya está, detén la aplicación y vuelve a ejecutarla para que genere la implementación.</p>
 <p><strong>Error frecuente:</strong> <code>Schema validation: missing column</code>. El nombre de una columna en la entidad no coincide con la migración.</p>
 <h3 id="37-obtener-una-categoria">3.7 Obtener una categoría<a class="headerlink" href="#37-obtener-una-categoria" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> pedir una sola categoría y responder bien cuando no existe.</p>
 <p><strong><code>service/CategoriaService.java</code></strong> (agrega)</p>
 <p>Arriba, con los otros <code>import</code>:</p>
@@ -3018,7 +3014,6 @@ No registra pedidos, clientes ni pagos.
 </code></pre></div>
 <p><strong>Producto del paso:</strong> <code>200</code> con la categoría 1 y <code>404</code> con el mensaje "Categoria no encontrada: 999".</p>
 <h3 id="38-crear-una-categoria">3.8 Crear una categoría<a class="headerlink" href="#38-crear-una-categoria" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> registrar datos sin aceptar peticiones incompletas. La entrada tiene su propio DTO y se valida antes de llegar a la base.</p>
 <p><strong><code>dto/CategoriaRequest.java</code></strong> (nuevo)</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.pagatu.catalogo.dto</span><span class="p">;</span>
@@ -3081,7 +3076,6 @@ No registra pedidos, clientes ni pagos.
 <p><strong>Producto del paso:</strong> <code>201</code> al crear y <code>400</code> sin nombre.</p>
 <p><strong>Error frecuente:</strong> se guardan categorías sin nombre. Falta <code>@Valid</code> junto a <code>@RequestBody</code>. Pruébalo: quítalo, envía la petición y vuelve a ponerlo.</p>
 <h3 id="39-actualizar-y-eliminar-una-categoria">3.9 Actualizar y eliminar una categoría<a class="headerlink" href="#39-actualizar-y-eliminar-una-categoria" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> completar el ciclo de vida del recurso.</p>
 <p><strong><code>service/CategoriaService.java</code></strong> (agrega)</p>
 <p>Dentro de la clase:</p>
@@ -3116,7 +3110,7 @@ No registra pedidos, clientes ni pagos.
 </code></pre></div>
 <p><strong>Producto del paso:</strong> la actualización responde <code>200</code>, eliminar la categoría nueva responde <code>204</code> y eliminar la categoría 1 responde <code>409</code>, porque tiene productos.</p>
 <h3 id="310-listar-productos-con-su-categoria">3.10 Listar productos con su categoría<a class="headerlink" href="#310-listar-productos-con-su-categoria" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par. Aquí está lo nuevo: la relación.</p>
+<p>Aquí está lo nuevo: la relación.</p>
 <p><strong>Necesidad:</strong> quien consume el listado necesita el nombre de la categoría, no solo su número. <code>Producto</code> tiene muchos a uno con <code>Categoria</code> (<code>@ManyToOne</code>), la respuesta incluye la categoría completa y <code>JOIN FETCH</code> la trae en una sola consulta; sin él habría una consulta adicional por cada categoría (problema N+1).</p>
 <p><strong><code>entity/Producto.java</code></strong> (nuevo)</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.pagatu.catalogo.entity</span><span class="p">;</span>
@@ -3256,7 +3250,6 @@ No registra pedidos, clientes ni pagos.
 <p>Revisa en la terminal el SQL: debe haber <strong>una sola</strong> consulta con <code>join</code>.</p>
 <p><strong>Producto del paso:</strong> los productos sembrados, cada uno con su objeto <code>categoria</code>.</p>
 <h3 id="311-completar-el-crud-de-productos">3.11 Completar el CRUD de productos<a class="headerlink" href="#311-completar-el-crud-de-productos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña. El docente explica en vivo solo cómo se asigna la categoría.</p>
 <p><strong>Necesidad:</strong> registrar y mantener productos. La petición trae <code>categoriaId</code>; el mapper ignora la categoría y el <strong>servicio</strong> la busca y la asigna. Si no existe, responde <code>404</code>.</p>
 <p><strong><code>dto/ProductoRequest.java</code></strong> (nuevo)</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.pagatu.catalogo.dto</span><span class="p">;</span>
@@ -3392,7 +3385,6 @@ No registra pedidos, clientes ni pagos.
 <li>Haz que no se puedan crear dos categorías con el mismo nombre y que responda <code>409</code>.</li>
 </ol>
 <h3 id="312-comprobar-salud-trazabilidad-y-dos-instancias">3.12 Comprobar salud, trazabilidad y dos instancias<a class="headerlink" href="#312-comprobar-salud-trazabilidad-y-dos-instancias" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-i</span> <span class="n">-H</span> <span class="s2">"X-Trace-ID: clase-s01"</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span><span class="n">actuator</span><span class="p">/</span><span class="n">health</span>
 </code></pre></div>
 <p>Resultado: <code>200</code> con <code>"status":"UP"</code> y la cabecera <code>X-Trace-ID: clase-s01</code>. En la terminal de la aplicación (o en <code>logs/catalogo.log</code>) busca <code>[clase-s01]</code>: es la línea de esa petición.</p>
@@ -3481,7 +3473,7 @@ DB_PASS=pagatu
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">postgres-catalogo</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16-alpine</span>
-<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pagatu-postgres-catalogo</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pagatu-postgres-catalogo-prod</span>
 <span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_NAME}</span>
@@ -3508,7 +3500,7 @@ DB_PASS=pagatu
 <span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">SPRING_PROFILES_ACTIVE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${SPRING_PROFILES_ACTIVE}</span>
-<span class="w">      </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pagatu-postgres-catalogo</span>
+<span class="w">      </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pagatu-postgres-catalogo-prod</span>
 <span class="w">      </span><span class="nt">DB_PORT</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5432</span>
 <span class="w">      </span><span class="nt">DB_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_NAME}</span>
 <span class="w">      </span><span class="nt">DB_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_USER}</span>

@@ -1400,14 +1400,14 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad II de <strong>Desarrollo de Aplicaciones Distribuidas</strong>. El sílabo (sesión 12) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S6-S11).</li>
-<li>Presentar y sustentar Sistema distribuido seguro, resiliente, consistente, observable e integrado con cliente frontend..</li>
+<li>Presentar y sustentar el Sistema distribuido seguro, resiliente, consistente, observable e integrado con cliente frontend.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad II es:</p>
 <blockquote>
-<p>{{DESCRIPCION_DEL_PRODUCTO_U2}}</p>
+<p>Fortalece el sistema distribuido incorporando atributos de calidad, integración frontend y evidencias técnicas de operación real.</p>
 </blockquote>
-<p>El producto completo vive en <a href="../../proyecto-sello/u2-producto/"><code>u2-producto.md</code></a>.</p>
+<p>El producto completo vive en <a href="../../proyecto-sello/u2-producto/"><code>u2-producto.md</code></a>. Su estructura es exigible a todos; el contenido de <code>pagatu</code> es el ejemplo y cada equipo lo reemplaza por el de su dominio.</p>
 <h3 id="lo-que-acumulaste-sesion-por-sesion">Lo que acumulaste sesión por sesión<a class="headerlink" href="#lo-que-acumulaste-sesion-por-sesion" title="Permanent link">&para;</a></h3>
 <p><strong>Tabla 1. De la sesión al producto evaluado</strong></p>
 <table>
@@ -1420,9 +1420,39 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S6</td>
+<td>Llamada síncrona entre servicios propios por nombre lógico, protegida con Circuit Breaker y respuesta alternativa de negocio.</td>
+<td>Componentes: comunicación resiliente</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Realm del proyecto con roles y usuarios, matriz de acceso en el Gateway e identidad tomada del <code>sub</code>.</td>
+<td>Componentes: seguridad</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Evento de negocio propio publicado tras confirmar y consumido por otro servicio, con <em>lag</em> demostrado.</td>
+<td>Componentes: mensajería</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Proceso propio con máquina de estados, compensación e idempotencia.</td>
+<td>Componentes: consistencia</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Salud separada, métricas descubiertas, registros en Loki, tablero versionado y una falla diagnosticada.</td>
+<td>Componentes: observabilidad</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Cliente web integrado por el Gateway con sesión, roles y un estado asíncrono que se actualiza solo.</td>
+<td>Componentes: cliente frontend</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Sistema robusto completo, presentado y sustentado.</td>
+<td>Producto completo y esta guía</td>
 </tr>
 </tbody>
 </table>
@@ -1439,17 +1469,49 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S6</td>
+<td>Comunicación síncrona resiliente</td>
+<td>OpenFeign por nombre lógico, DTO mínimo, propagación de traza, estados del Circuit Breaker, <em>proxy</em> y respuesta alternativa.</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Seguridad distribuida y control de acceso</td>
+<td>JWT, <code>iss</code> y <code>sub</code>, servidor de recursos, matriz de roles en el Gateway, <code>401</code> frente a <code>403</code>, propiedad de los datos.</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Mensajería asíncrona</td>
+<td>Topic, partición, clave, grupo, offset, publicar tras confirmar, contrato del evento, <em>lag</em> y desacople.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Consistencia distribuida</td>
+<td>Entrega al menos una vez, consumidor idempotente, Saga coreografiada, compensación y máquina de estados.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Observabilidad y diagnóstico</td>
+<td>Liveness y readiness, descubrimiento de métricas por Eureka, LogQL, correlación por traza y por dato de negocio.</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Integración con cliente frontend</td>
+<td>Origen y CORS en el Gateway, petición previa, PKCE, interceptores, <em>guards</em> y consistencia eventual en la interfaz.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (cada una sale de algo que hiciste en la práctica guiada; el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S6, con el catálogo caído, la orden se creó en <code>CARRITO</code> en vez de responder <code>500</code>. ¿Qué pieza lo decidió y por qué no funcionaba si el método protegido estaba en <code>OrdenService</code>?</li>
+<li>En S6 consultaste <code>/actuator/circuitbreakers</code> y viste <code>OPEN</code>. ¿Qué pasaba con las llamadas al catálogo mientras estaba en ese estado?</li>
+<li>En S7, <code>cliente1</code> recibió <code>403</code> al crear una categoría y el administrador <code>201</code>. ¿Qué leyó el Gateway del token para decidir, y por qué hizo falta un conversor?</li>
+<li>En S7, <code>cliente2</code> recibió <code>404</code> al pedir la orden de <code>cliente1</code>. ¿Por qué <code>404</code> y no <code>403</code>?</li>
+<li>En S8 detuviste <code>pagatu-pago-ms</code> y las órdenes se siguieron creando. ¿Dónde esperaron los eventos y qué mostró Kafka UI?</li>
+<li>En S9 publicaste a mano un <code>orden.creada</code> repetido. ¿Qué revisa <code>pagatu-pago-ms</code> antes de cobrar y qué la protege si dos instancias procesan el mismo mensaje?</li>
+<li>En S9, un <code>pago.fallido</code> tardío llegó para una orden ya <code>PAGADA</code>. ¿Por qué no la canceló?</li>
+<li>En S10, al detener la base de datos de pagos, liveness siguió <code>UP</code> y readiness pasó a <code>DOWN</code>. ¿Qué debería hacer un orquestador con cada señal?</li>
+<li>En S10 detuviste pagos y el panel de errores 5xx no cambió. ¿Por qué, y qué panel sí reveló la falla?</li>
+<li>En S11, la petición previa desde el puerto 9999 recibió <code>403</code>. ¿Quién aplica esa regla y por qué no protege la API de una llamada desde la consola?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -1465,12 +1527,12 @@
 <tr>
 <td>Presentación técnica</td>
 <td style="text-align: right;">8 min</td>
-<td>Explicar el producto, las decisiones y su evolución.</td>
+<td>Explicar los atributos de calidad del producto y las decisiones de diseño.</td>
 </tr>
 <tr>
 <td>Demo técnica</td>
 <td style="text-align: right;">5 min</td>
-<td>Ejecutar en vivo, con un caso de éxito y uno de error.</td>
+<td>Ejecutar en vivo desde el cliente web, con un caso de éxito, un fallo controlado y una compensación.</td>
 </tr>
 <tr>
 <td>Preguntas individuales</td>
@@ -1495,8 +1557,23 @@
 <td>Coherente con el sílabo y con lo ejecutable.</td>
 </tr>
 <tr>
+<td>Seguridad</td>
+<td>Realm versionado y matriz de acceso del proyecto</td>
+<td>Cada celda demostrable con un token real.</td>
+</tr>
+<tr>
+<td>Eventos y consistencia</td>
+<td>Contrato de eventos, máquina de estados y tabla de compensaciones</td>
+<td>Coinciden con el código.</td>
+</tr>
+<tr>
+<td>Observabilidad</td>
+<td>Tablero versionado y una falla documentada</td>
+<td>Diagnóstico reproducible en vivo.</td>
+</tr>
+<tr>
 <td>Repositorio y documentación</td>
-<td>Topics académicos y documentación publicada</td>
+<td>Topics académicos y documentación de la Unidad II publicada</td>
 <td>Reproducible por otra persona.</td>
 </tr>
 <tr>
@@ -1506,13 +1583,27 @@
 </tr>
 </tbody>
 </table>
+<p>Secuencia sugerida de la demo:</p>
+<ol>
+<li>Iniciar sesión en el cliente web y completar el flujo principal del dominio hasta su estado final.</li>
+<li>Mostrar el estado intermedio asíncrono y cómo se actualiza solo.</li>
+<li>Forzar un fallo del paso que se compensa y mostrar el estado compensado.</li>
+<li>Detener un servicio consultado de forma síncrona y mostrar la respuesta controlada.</li>
+<li>Mostrar en el tablero la falla anterior y seguir una petición por su traza en los registros.</li>
+<li>Entrar con otro rol y mostrar una acción permitida y una rechazada por el servidor.</li>
+<li>Explicar una decisión propia distinta del ejemplo <code>pagatu</code>.</li>
+</ol>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
-<li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
+<li>El sistema arranca en desarrollo con servidor de identidad, broker de mensajes, pila de observabilidad y los servicios del dominio.</li>
+<li>Al menos una llamada síncrona entre servicios propios tiene respuesta controlada ante fallos.</li>
+<li>Al menos un proceso de negocio cruza servicios por eventos, con compensación e idempotencia demostradas.</li>
+<li>Las rutas están protegidas por rol en el Gateway y los datos aislados por usuario.</li>
+<li>El cliente web consume el sistema solo por el Gateway.</li>
+<li>La documentación de la Unidad II está publicada y cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
-<p>La rúbrica (criterios cita literal del sílabo) vive en <a href="../../proyecto-sello/u2-producto/"><code>u2-producto.md</code></a>; no se duplica aquí.</p>
+<p>La rúbrica (criterios cita literal del sílabo, más la sustentación y sus subaspectos) vive en <a href="../../proyecto-sello/u2-producto/"><code>u2-producto.md</code></a>; no se duplica aquí.</p>
 
 
 
